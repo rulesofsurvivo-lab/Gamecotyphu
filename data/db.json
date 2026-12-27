@@ -1,0 +1,43 @@
+{
+  "nextUserId": 3,
+  "users": [
+    {
+      "id": 1,
+      "username": "auraflix123",
+      "displayName": "123",
+      "passwordHash": "c5e1d339c5824894e22cf4b78e5b9221:a0e24b8651e156bdf6dfeba13be2d26ddc325925a2076263bff21dd2867bbd1f2f4116124c5e1e1693f12e1165208f3588dfd908b526db7c8193891478d6b53c",
+      "outfit": {
+        "gender": 0,
+        "f": {
+          "head": 0,
+          "cloak": 0,
+          "shoes": 0
+        },
+        "m": {
+          "head": 0,
+          "cloak": 0,
+          "shoes": 0
+        },
+        "frame": false,
+        "medal": false,
+        "dice": 0,
+        "house": 0,
+        "arena": 0,
+        "pet": 0,
+        "title": 0
+      },
+      "isAdmin": true,
+      "isTester": true,
+      "wins": 0,
+      "games": 0,
+      "coins": 0,
+      "createdAt": "2026-12-27T16:39:38.559Z"
+    }
+  ],
+  "sessions": {
+    "faa5fca72427fa8a50585eaa4c896366a874be9bdecfc4aba0f093bd16f01398": 1
+  },
+  "matches": [],
+  "friends": [],
+  "reports": []
+}

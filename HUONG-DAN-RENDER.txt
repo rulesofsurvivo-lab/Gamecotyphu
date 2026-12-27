@@ -1,0 +1,77 @@
+CỜ TỶ PHÚ — ĐƯA LÊN RENDER CHƠI TRỰC TUYẾN
+============================================
+
+Trong thư mục này có 10 tệp:
+  index.html          trang chính
+  assets.zip          toàn bộ JS, CSS, ảnh, font, model 3D (tự giải nén khi chạy)
+  manifest.json       cấu hình ứng dụng
+  icon-180/192/512.png
+  serve.js            máy chủ nhỏ: vừa mở trang vừa nối /api + /ws sang máy chủ game
+  package.json        khai báo lệnh chạy cho Render
+  render.yaml         cấu hình sẵn cho Render (bấm 1 nút là xong)
+  HUONG-DAN-RENDER.txt  hướng dẫn này
+
+Không cần cài Node.js trên máy bạn. Render chạy hộ.
+
+--------------------------------------------------
+PHẦN 1 — ĐƯA CODE LÊN GITHUB (chỉ làm 1 lần)
+--------------------------------------------------
+1. Vào https://github.com → Sign up (nếu chưa có tài khoản), đăng nhập.
+2. Bấm dấu + góc trên phải → New repository.
+   - Repository name: co-ty-phu
+   - Chọn: Public
+   - Bấm Create repository.
+3. Trong trang repo vừa tạo, bấm dòng chữ xanh
+   "uploading an existing file" (hoặc Add file → Upload files).
+4. Giải nén gói này ra. Mở thư mục vừa giải nén.
+   Bấm Ctrl+A chọn TẤT CẢ 10 tệp bên trong (đừng kéo cả thư mục cha),
+   kéo thả vào trang GitHub.
+   → Đợi thanh upload chạy xong (assets.zip ~21MB, có thể 10–60 giây tuỳ mạng).
+5. Kéo xuống cuối trang → bấm nút xanh "Commit changes".
+   → Xong. Kiểm tra: trang repo phải thấy serve.js, render.yaml, assets.zip
+     nằm ngay trang đầu (không nằm trong thư mục con nào).
+
+--------------------------------------------------
+PHẦN 2 — TẠO WEB SERVICE TRÊN RENDER
+--------------------------------------------------
+Cách A (nhanh nhất — dùng render.yaml có sẵn):
+1. Vào https://render.com → Sign in with GitHub → cho phép truy cập.
+2. Bấm New + → chọn "Blueprint".
+3. Chọn repo co-ty-phu → bấm Connect / Apply.
+4. Render tự đọc render.yaml, bấm "Apply" / "Deploy Blueprint" để bắt đầu.
+   (Nếu nó đòi tên dịch vụ khác vì trùng, cứ đặt lại tên khác, ví dụ co-ty-phu-79.)
+
+Cách B (nếu không thấy mục Blueprint):
+1. https://render.com → New + → "Web Service".
+2. Chọn repo co-ty-phu → Connect.
+3. Điền:
+   - Name: co-ty-phu
+   - Runtime / Language: Node
+   - Build Command: npm install
+   - Start Command: node serve.js
+   - Instance Type: Free
+4. Bấm "Create Web Service".
+
+--------------------------------------------------
+PHẦN 3 — CHỜ VÀ CHƠI
+--------------------------------------------------
+- Render chạy 1–3 phút lần đầu. Khi thấy dòng "Live" màu xanh là xong.
+- Link dạng:  https://co-ty-phu-xxxx.onrender.com  (bấm vào để mở).
+- Mở link → đăng ký / đăng nhập → chơi như bản gốc.
+
+LƯU Ý QUAN TRỌNG (bản miễn phí của Render):
+- Không ai chơi khoảng 15 phút thì server tự ngủ.
+  Lần sau mở link, chờ 30–60 giây cho nó tỉnh rồi tải lại trang.
+- Nếu thấy trang trắng / lỗi 502: đợi 1 phút rồi F5 lại.
+- Render miễn phí cho 750 giờ chạy mỗi tháng, quá đủ để chơi.
+
+--------------------------------------------------
+NẾU GẶP SỰ CỐ
+--------------------------------------------------
+- "Name is already taken" → đổi tên khác, ví dụ co-ty-phu-88.
+- Upload bị lỗi giữa chừng → xoá tệp up dở, up lại riêng assets.zip,
+  xong mới up các tệp còn lại.
+- Trang mở được nhưng đăng nhập lỗi → mạng máy bạn đang chặn,
+  thử 4G hoặc đổi trình duyệt.
+- Muốn chạy trên máy tính không cần mạng ra ngoài:
+  xem gói co-ty-phu-web.zip (chạy chay-server.bat / bash chay-server.sh).

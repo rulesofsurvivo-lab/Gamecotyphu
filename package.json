@@ -1,0 +1,19 @@
+{
+  "name": "co-ty-phu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cờ Tỷ Phú - bản sao giao diện và tính năng",
+  "main": "serve.js",
+  "scripts": {
+    "dev": "node serve.js",
+    "build": "node --check serve.js && node --check data/store.js && node --check game/data.js && node --check game/engine.js && node --check game/rooms.js",
+    "lint": "node --check serve.js && node --check data/store.js && node --check game/data.js && node --check game/engine.js && node --check game/rooms.js",
+    "start": "node serve.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.23.4"
+  }
+}
